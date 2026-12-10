@@ -136,6 +136,9 @@ export default (env: Environment = {}) => {
 			}
 		} // if FILE_NAME_R4X_CONFIG_JS
 	} catch (e) {
+		if (e?.code !== 'ENOENT' || e?.path !== FILE_PATH_ABSOLUTE_R4X_CONFIG_JS) {
+			throw e;
+		}
 		//console.debug('e', e);
 		console.info(`${FILE_PATH_ABSOLUTE_R4X_CONFIG_JS} not found, which is fine :)`)
 	}
@@ -192,6 +195,9 @@ export default (env: Environment = {}) => {
 			}
 		}
 	} catch (e) {
+		if (e?.code !== 'ENOENT' || e?.path !== filePathAbsoluteWebpackOverride) {
+			throw e;
+		}
 		//console.debug('e', e);
 		console.info(`${filePathAbsoluteWebpackOverride} not found, which is fine :)`)
 	}
