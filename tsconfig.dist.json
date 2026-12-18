@@ -27,7 +27,8 @@
 	},
 	"exclude": [
 		"./jest.config.ts",
-		"./tsup.config.*.ts",
+		"./tsdown.config.*.ts",
+		"./tsdown.config.mts",
 		"./src/client*",
 		"./src/executor.ts",
 		"./test/**/*.*"

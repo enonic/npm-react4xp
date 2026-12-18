@@ -16,8 +16,8 @@ export default tseslint.config(
 			'**/*.cjs',
 			// Config files are not part of the linted source.
 			'**/webpack.config.*',
-			'tsup.config.*.ts',
-			'tsup.config.ts',
+			'tsdown.config.*.ts',
+			'tsdown.config.mts',
 			'eslint.config.mjs',
 		],
 	},

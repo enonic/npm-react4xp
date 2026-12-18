@@ -15,13 +15,11 @@
     "case-sensitive-paths-webpack-plugin": "^2.4.0",
     "chunks-2-json-webpack-plugin": "^1",
     "cross-env": "^10.0.0",
-    "esbuild-plugin-external-global": "^1.0.1",
-    "esbuild-plugin-manifest": "^1.0.5",
     "filemanager-webpack-plugin": "^9.0.0",
     "globby": "^17.0.0",
     "q-i": "^2",
     "restrict-imports-loader": "^3.2.6",
-    "tsup": "9.0.0",
+    "tsdown": "0.23.10",
     "webpack-stats-plugin": "^1.1.1"
   },
   "description": "Build tools for React4xp",
@@ -62,8 +60,7 @@
     "src/**/*.ts",
     "LICENSE",
     "README*.md",
-    "tsconfig*.json",
-    "tsup.config.*.ts"
+    "tsconfig*.json"
   ],
   "homepage": "https://github.com/enonic/npm-react4xp#readme",
   "keywords": [
@@ -76,11 +73,11 @@
   "main": "dist/index.js",
   "name": "@enonic/react4xp",
   "overrides": {
-    "esbuild": "^0.28.1",
-    "js-yaml": "^4.3.2"
+    "glob": "^14.0.9",
+    "js-yaml": "^4.3.2",
+    "minimatch@10": "^11.0.18"
   },
   "optionalDependencies": {
-    "@rollup/rollup-linux-x64-gnu": "*",
     "@rspack/binding-linux-x64-gnu": "2.3.7"
   },
   "peerDependencies": {
@@ -97,11 +94,11 @@
     "url": "git+ssh://git@github.com:enonic/npm-react4xp.git"
   },
   "scripts": {
-    "build": "tsup",
-    "build:react4xp": "npm run tsup:client && npm run webpack:components && npm run tsup:executor && npm run webpack:globals",
-    "build:test:client": "cross-env R4X_APP_NAME=com.enonic.app.whatever R4X_PROJECT_PATH=test/components NODE_ENV=development npm run tsup:client",
+    "build": "tsdown",
+    "build:react4xp": "npm run tsdown:client && npm run webpack:components && npm run tsdown:executor && npm run webpack:globals",
+    "build:test:client": "cross-env R4X_APP_NAME=com.enonic.app.whatever R4X_PROJECT_PATH=test/components NODE_ENV=development npm run tsdown:client",
     "build:test:components": "cross-env NODE_ENV=development R4X_APP_NAME=com.enonic.app.whatever R4X_PROJECT_PATH=test/components npm run webpack:components",
-    "build:test:executor": "cross-env R4X_APP_NAME=com.enonic.app.whatever R4X_PROJECT_PATH=test/components npm run tsup:executor",
+    "build:test:executor": "cross-env R4X_APP_NAME=com.enonic.app.whatever R4X_PROJECT_PATH=test/components npm run tsdown:executor",
     "build:test:globals": "cross-env R4X_PROJECT_PATH=test/components npm run webpack:globals",
     "clean": "rimraf bin build coverage dist test/caseCollision/build test/components/build test/constants/build test/constants/output test/importRestrictions/build",
     "lint": "eslint",
@@ -110,8 +107,8 @@
     "prepublishOnly": "node setversion.cjs",
     "pretest": "npm run build && concurrently -c auto -g --timings npm:build:test:*",
     "test": "jest --no-cache --coverage",
-    "tsup:client": "npx tsup --config tsup.config.client.ts",
-    "tsup:executor": "npx tsup --config tsup.config.executor.ts",
+    "tsdown:client": "tsdown --config dist/tsdown.config.browser.js --filter client",
+    "tsdown:executor": "tsdown --config dist/tsdown.config.browser.js --filter executor",
     "webpack:components": "cross-env TS_NODE_PROJECT=\"tsconfig.browserAndGraalJS.json\" rspack --config dist/webpack.config.components.js",
     "webpack:globals": "cross-env TS_NODE_PROJECT=\"tsconfig.browserAndGraalJS.json\" rspack --config dist/webpack.config.globals.js"
   },
