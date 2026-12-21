@@ -138,6 +138,11 @@ const webpackConfigGlobals = (
 
 		module: {
 			rules: [{
+				test: (resource: string) => resource === tempFileName,
+				resolve: {
+					modules: [resolve(R4X_DIR_PATH_ABSOLUTE_PROJECT, 'node_modules'), '...']
+				}
+			}, {
 				test: /\.((jt)sx?|(es6?))$/, // js, ts, jsx, tsx, es, es6
 
 				// I don't think we can exclude much, everything must be able to run:
@@ -239,12 +244,13 @@ const webpackConfigGlobals = (
 				// ancestors (i.e. ./node_modules, ../node_modules, and on).
 				// With an absolute path, it will only search in the given directory.
 
+				'node_modules',
+
 				// To resolve node_modules installed under the app
 				resolve(R4X_DIR_PATH_ABSOLUTE_PROJECT, 'node_modules'),
 
 				// To resolve node_modules installed under the build system
 				resolve(DIR_PATH_ABSOLUTE_BUILD_SYSTEM, 'node_modules'),
-				//'node_modules'
 			],
 			/*roots: [ // Works, but maybe modules is more specific
 				// A list of directories where requests of server-relative URLs
