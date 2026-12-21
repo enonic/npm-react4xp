@@ -6,6 +6,7 @@ import {
 
 import { existsSync, readFileSync } from 'fs';
 import { join } from 'path';
+import { runInNewContext } from 'node:vm';
 
 // NOTE: Import assertion not needed when using jest
 import manifest from './components/build/resources/main/r4xAssets/globals.json' /* assert {
@@ -31,6 +32,13 @@ describe('globals', () => {
 	describe('exports', () => {
 		const script = readFileSync(FILE_PATH_GLOBALS_JS).toString();
 		global.eval(script);
+		it('renders on the server without MessageChannel', () => {
+			const html = runInNewContext(`
+				${script}
+				ReactDOMServer.renderToString(React.createElement('div', null, 'SSR'))
+			`, { atob, TextEncoder });
+			expect(html).toBe('<div>SSR</div>');
+		});
 		it('the js file exports React', () => {
 			// @ts-expect-error TS2686: 'React' refers to a UMD global, but the current file is a module. Consider adding an import instead.
 			expect(!!React).toBeTruthy();

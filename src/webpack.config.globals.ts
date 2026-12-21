@@ -232,7 +232,7 @@ const webpackConfigGlobals = (
 			// Use edge-light condition to resolve React packages for SSR compatibility
 			// This resolves react-dom/server to server.edge.js instead of server.browser.js
 			// See: https://github.com/facebook/react/issues/31827
-			conditionNames: ['edge-light', 'worker', 'import', 'module', 'require', 'default'],
+			conditionNames: ['edge-light', 'import', 'module', 'require', 'default'],
 			extensions: ['.ts', '.tsx', '.es6', '.es', '.jsx', '.js', '.json'],
 			modules: [
 				// Tell webpack what directories should be searched when resolving
