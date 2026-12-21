@@ -22,7 +22,8 @@ test.each(['components', 'globals'])('%s resolves nested dependencies before pro
 		if (target === 'components') {
 			write('src/main/resources/site/entry.tsx', "export { default } from 'r4x-test-parser';");
 		} else {
-			write('react4xp.config.js', "module.exports = { globals: { 'r4x-test-parser': 'Parser' } };");
+			write('node_modules/lodash/index.js', "export default 'app-lodash';");
+			write('react4xp.config.js', "module.exports = { globals: { 'r4x-test-parser': 'Parser', lodash: '_' } };");
 		}
 
 		const result = spawnSync(process.execPath, [
@@ -41,7 +42,11 @@ test.each(['components', 'globals'])('%s resolves nested dependencies before pro
 		}
 
 		const bundle = target === 'components' ? 'vendors.js' : 'globals.js';
-		expect(readFileSync(join(project, 'build/resources/main/r4xAssets', bundle), 'utf8')).toContain('nested-decoder');
+		const source = readFileSync(join(project, 'build/resources/main/r4xAssets', bundle), 'utf8');
+		expect(source.includes('nested-decoder')).toBe(true);
+		if (target === 'globals') {
+			expect(source.includes('app-lodash')).toBe(true);
+		}
 	} finally {
 		rmSync(project, { recursive: true, force: true });
 	}

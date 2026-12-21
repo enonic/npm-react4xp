@@ -138,6 +138,11 @@ const webpackConfigGlobals = (
 
 		module: {
 			rules: [{
+				test: (resource: string) => resource === tempFileName,
+				resolve: {
+					modules: [resolve(R4X_DIR_PATH_ABSOLUTE_PROJECT, 'node_modules'), '...']
+				}
+			}, {
 				test: /\.((jt)sx?|(es6?))$/, // js, ts, jsx, tsx, es, es6
 
 				// I don't think we can exclude much, everything must be able to run:
