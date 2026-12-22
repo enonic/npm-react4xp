@@ -33,7 +33,7 @@ jobs:
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
           if [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "NPM_TAG=latest" >> $GITHUB_ENV
+            echo "NPM_TAG=latest-6" >> $GITHUB_ENV
           else
             echo "NPM_TAG=beta" >> $GITHUB_ENV
           fi
@@ -51,3 +51,4 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           name: React4XP ${{ github.ref_name }}
+          make_latest: false
